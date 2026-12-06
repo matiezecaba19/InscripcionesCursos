@@ -324,8 +324,22 @@
         End If
 
         'le digo a la vista previa que hoja tiene que mostrar
-        PrintPreviewDialog1.Document = PrintDocument1
-        PrintPreviewDialog1.ShowDialog()
+        Try
+            UsarImpresoraPdf()
+            PrintPreviewDialog1.Document = PrintDocument1
+            PrintPreviewDialog1.ShowDialog()
+        Catch ex As Exception
+            MessageBox.Show("No se pudo armar la vista previa: " & ex.Message, "Ficha", MessageBoxButtons.OK, MessageBoxIcon.Error)
+        End Try
+    End Sub
+
+    'uso la impresora de pdf, asi la vista previa anda aunque no haya impresora conectada
+    Private Sub UsarImpresoraPdf()
+        For Each nombre As String In Printing.PrinterSettings.InstalledPrinters
+            If nombre = "Microsoft Print to PDF" Then
+                PrintDocument1.PrinterSettings.PrinterName = nombre
+            End If
+        Next
     End Sub
 
     'boton imprimir
@@ -362,7 +376,7 @@
 
         'si tiene portada la dibujo arriba a la derecha
         If picPortada.Image IsNot Nothing Then
-            e.Graphics.DrawImage(picPortada.Image, e.MarginBounds.Right - 200, y, 200, 150)
+            e.Graphics.DrawImage(picPortada.Image, e.MarginBounds.Right - 200, y, 200, 120)
         End If
 
         'datos del curso, los saco de las cajas

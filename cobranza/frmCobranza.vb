@@ -40,8 +40,9 @@
         Try
             dgvInscripciones.DataSource = ServiceCobranza.Listar(estado)
 
-            'el id no lo muestro
+            'el id y el curso_id no los muestro
             dgvInscripciones.Columns("id").Visible = False
+            dgvInscripciones.Columns("curso_id").Visible = False
 
             'nombres lindos para las columnas
             dgvInscripciones.Columns("numero_orden").HeaderText = "N° orden"
@@ -146,11 +147,25 @@
         Return True
     End Function
 
+    'uso la impresora de pdf, asi la vista previa anda aunque no haya impresora conectada
+    Private Sub UsarImpresoraPdf()
+        For Each nombre As String In Printing.PrinterSettings.InstalledPrinters
+            If nombre = "Microsoft Print to PDF" Then
+                PrintDocument1.PrinterSettings.PrinterName = nombre
+            End If
+        Next
+    End Sub
+
     'boton vista previa
     Private Sub btnVistaPrevia_Click(sender As Object, e As EventArgs) Handles btnVistaPrevia.Click
         If PuedeImprimir() Then
-            PrintPreviewDialog1.Document = PrintDocument1
-            PrintPreviewDialog1.ShowDialog()
+            Try
+                UsarImpresoraPdf()
+                PrintPreviewDialog1.Document = PrintDocument1
+                PrintPreviewDialog1.ShowDialog()
+            Catch ex As Exception
+                MessageBox.Show("No se pudo armar la vista previa: " & ex.Message, "Comprobante", MessageBoxButtons.OK, MessageBoxIcon.Error)
+            End Try
         End If
     End Sub
 
@@ -177,6 +192,19 @@
 
         'recuadro alrededor del comprobante
         e.Graphics.DrawRectangle(Pens.Black, x, y, e.MarginBounds.Width, 330)
+
+        'si el curso tiene portada la dibujo arriba a la derecha, adentro del recuadro
+        Try
+            Dim datos() As Byte = ServiceCursos.TraerPortada(Convert.ToInt32(fila.Cells("curso_id").Value))
+            If datos IsNot Nothing Then
+                Using portada As Image = BytesAImagen(datos)
+                    e.Graphics.DrawImage(portada, e.MarginBounds.Right - 220, y + 20, 200, 120)
+                    e.Graphics.DrawRectangle(Pens.Gray, e.MarginBounds.Right - 220, y + 20, 200, 120)
+                End Using
+            End If
+        Catch ex As Exception
+            'si no la pude traer imprimo el comprobante igual, sin portada
+        End Try
 
         x += 20
         y += 20

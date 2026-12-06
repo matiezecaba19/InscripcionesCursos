@@ -10,7 +10,8 @@ Public Class ServiceCobranza
         'junto inscripciones con alumnos y cursos para mostrar nombres en vez de numeros
         'cobranza va con LEFT JOIN porque las pendientes todavia no tienen quien las autorizo
         'LEFT JOIN trae la inscripcion igual aunque no encuentre a nadie de cobranza
-        Dim sql As String = "SELECT i.id, i.numero_orden, CONCAT(a.nombre, ' ', a.apellido) AS alumno, a.dni, " &
+        'curso_id lo traigo para buscar la portada en el comprobante
+        Dim sql As String = "SELECT i.id, i.curso_id, i.numero_orden, CONCAT(a.nombre, ' ', a.apellido) AS alumno, a.dni, " &
                             "c.titulo AS curso, i.monto, i.estado, i.fecha_solicitud, " &
                             "CONCAT(co.nombre, ' ', co.apellido) AS autorizo " &
                             "FROM inscripciones i " &

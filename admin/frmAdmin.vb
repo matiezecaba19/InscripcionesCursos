@@ -314,10 +314,24 @@
         CargarReporte()
     End Sub
 
+    'uso la impresora de pdf, asi la vista previa anda aunque no haya impresora conectada
+    Private Sub UsarImpresoraPdf()
+        For Each nombre As String In Printing.PrinterSettings.InstalledPrinters
+            If nombre = "Microsoft Print to PDF" Then
+                PrintDocument1.PrinterSettings.PrinterName = nombre
+            End If
+        Next
+    End Sub
+
     'boton vista previa del listado
     Private Sub btnVistaPreviaListado_Click(sender As Object, e As EventArgs) Handles btnVistaPreviaListado.Click
-        PrintPreviewDialog1.Document = PrintDocument1
-        PrintPreviewDialog1.ShowDialog()
+        Try
+            UsarImpresoraPdf()
+            PrintPreviewDialog1.Document = PrintDocument1
+            PrintPreviewDialog1.ShowDialog()
+        Catch ex As Exception
+            MessageBox.Show("No se pudo armar la vista previa: " & ex.Message, "Listado", MessageBoxButtons.OK, MessageBoxIcon.Error)
+        End Try
     End Sub
 
     'boton imprimir el listado
