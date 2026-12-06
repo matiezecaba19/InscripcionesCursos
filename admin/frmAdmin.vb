@@ -43,6 +43,9 @@
             dgvUsuarios.Columns("estado").HeaderText = "Estado"
             dgvUsuarios.Columns("fecha_creacion").HeaderText = "Registrado"
 
+            'saco la marca de la primera fila, asi no parece elegida si todavia no hizo clic
+            dgvUsuarios.ClearSelection()
+
             'si fallo algo con la base muestro el error traducido
         Catch ex As Exception
             MessageBox.Show(traducirError(ex), "Error", MessageBoxButtons.OK, MessageBoxIcon.Error)

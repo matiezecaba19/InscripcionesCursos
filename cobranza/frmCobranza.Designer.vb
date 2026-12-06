@@ -29,6 +29,7 @@ Partial Class frmCobranza
         PrintPreviewDialog1.WindowState = FormWindowState.Maximized
         lbBienvenida = New Label()
         btnCerrarSesion = New Button()
+        btnTablero = New Button()
         pnlLinea = New Panel()
         lbFiltro = New Label()
         cmbFiltro = New ComboBox()
@@ -66,7 +67,23 @@ Partial Class frmCobranza
         btnCerrarSesion.TabIndex = 1
         btnCerrarSesion.Text = "Cerrar sesión"
         btnCerrarSesion.UseVisualStyleBackColor = False
-        ' 
+        '
+        ' btnTablero
+        '
+        btnTablero.Anchor = AnchorStyles.Top Or AnchorStyles.Right
+        btnTablero.BackColor = Color.FromArgb(CByte(37), CByte(99), CByte(235))
+        btnTablero.Cursor = Cursors.Hand
+        btnTablero.FlatAppearance.BorderSize = 0
+        btnTablero.FlatStyle = FlatStyle.Flat
+        btnTablero.Font = New Font("Segoe UI", 10F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
+        btnTablero.ForeColor = Color.White
+        btnTablero.Location = New Point(626, 14)
+        btnTablero.Name = "btnTablero"
+        btnTablero.Size = New Size(120, 32)
+        btnTablero.TabIndex = 11
+        btnTablero.Text = "Tablero"
+        btnTablero.UseVisualStyleBackColor = False
+        '
         ' pnlLinea
         ' 
         pnlLinea.Anchor = AnchorStyles.Top Or AnchorStyles.Left Or AnchorStyles.Right
@@ -208,6 +225,7 @@ Partial Class frmCobranza
         Controls.Add(cmbFiltro)
         Controls.Add(lbFiltro)
         Controls.Add(pnlLinea)
+        Controls.Add(btnTablero)
         Controls.Add(btnCerrarSesion)
         Controls.Add(lbBienvenida)
         MinimumSize = New Size(916, 639)
@@ -223,6 +241,8 @@ Partial Class frmCobranza
     Friend WithEvents lbBienvenida As Label
     'boton para salir y volver al login
     Friend WithEvents btnCerrarSesion As Button
+    'boton azul que abre el tablero con lo recaudado
+    Friend WithEvents btnTablero As Button
     'linea gris finita abajo del titulo
     Friend WithEvents pnlLinea As Panel
     'texto Mostrar

@@ -15,13 +15,13 @@ Module ConexionDB
             'file.exiast devuelve true si el archivo existe
             If Not File.Exists(rutaArchivo) Then
                 'aviso al usuario y muestro la ruta
-                MessageBox.Show("mp se encontro el archivo de conexion en: " & vbCrLf & rutaArchivo, "conexion", MessageBoxButtons.OK, MessageBoxIcon.Error)
+                MessageBox.Show("no se encontró el archivo de conexion en: " & vbCrLf & rutaArchivo, "conexion", MessageBoxButtons.OK, MessageBoxIcon.Error)
                 Exit Sub
             End If
 
             CADENA = File.ReadAllText(rutaArchivo).Trim()
         Catch ex As Exception
-            MessageBox.Show("no se pudo conectar o leer el arhcivo de conexion" & ex.Message, "conexion", MessageBoxButtons.OK, MessageBoxIcon.Error)
+            MessageBox.Show("no se pudo conectar o leer el archivo de conexión: " & ex.Message, "conexion", MessageBoxButtons.OK, MessageBoxIcon.Error)
         End Try
     End Sub
 

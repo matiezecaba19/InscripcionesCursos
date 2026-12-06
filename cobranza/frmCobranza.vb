@@ -55,6 +55,9 @@
             dgvInscripciones.Columns("fecha_solicitud").HeaderText = "Fecha"
             dgvInscripciones.Columns("autorizo").HeaderText = "Autorizó"
 
+            'saco la marca de la primera fila, asi no parece elegida si todavia no hizo clic
+            dgvInscripciones.ClearSelection()
+
         Catch ex As Exception
             MessageBox.Show(traducirError(ex), "Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
         End Try
@@ -224,6 +227,12 @@
 
     End Sub
 
+
+    'boton tablero, abre la ventana con los graficos de lo recaudado
+    Private Sub btnTablero_Click(sender As Object, e As EventArgs) Handles btnTablero.Click
+        Dim frm As New frmTableroCobranza()
+        frm.ShowDialog()
+    End Sub
 
     'cerrar sesion
     Private Sub btnCerrarSesion_Click(sender As Object, e As EventArgs) Handles btnCerrarSesion.Click

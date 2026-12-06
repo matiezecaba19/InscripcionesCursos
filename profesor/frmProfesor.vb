@@ -86,6 +86,8 @@
         txtDescripcion.Clear()
 
         '-1 = el combo queda sin nada elegido, asi el profe tiene que elegir la categoria
+        'lo pongo 2 veces porque con DataSource la primera vez a veces queda en la primera categoria
+        cmbCategoria.SelectedIndex = -1
         cmbCategoria.SelectedIndex = -1
 
         'precio en 0 y los combos en inicial y borrador

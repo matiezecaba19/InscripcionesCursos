@@ -19,7 +19,7 @@ Module MessajeErrores
 
                 Case 1045
                     'el servidor rechazo usuario o clave
-                    Return "Usuario o Contraseña incorrecta" & vbCrLf & "resivar userID o Password en conexion.ini"
+                    Return "Usuario o Contraseña incorrecta" & vbCrLf & "revisar user ID o Password en conexion.ini"
 
                 Case 1049
                     'no existe en el servidor

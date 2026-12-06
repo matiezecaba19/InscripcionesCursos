@@ -194,6 +194,9 @@
             dgvMisCursos.Columns("estado").HeaderText = "Estado"
             dgvMisCursos.Columns("fecha_solicitud").HeaderText = "Fecha"
 
+            'saco la marca de la primera fila, asi no parece elegida si todavia no hizo clic
+            dgvMisCursos.ClearSelection()
+
         Catch ex As Exception
             MessageBox.Show(traducirError(ex), "Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
         End Try
