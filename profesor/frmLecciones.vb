@@ -22,6 +22,13 @@ Public Class frmLecciones
 
     End Sub
 
+    'Shown pasa cuando la ventana ya se ve en pantalla
+    'la grilla marca sola la primera fila al mostrarse, por eso la vuelvo a limpiar aca y no alcanza con el Load
+    Private Sub frmLecciones_Shown(sender As Object, e As EventArgs) Handles MyBase.Shown
+        dgvLecciones.ClearSelection()
+        dgvLecciones.CurrentCell = Nothing
+    End Sub
+
 
     'grilla de temas
 
@@ -54,6 +61,8 @@ Public Class frmLecciones
         ordenLeccion = 0
         txtTema.Clear()
         dgvLecciones.ClearSelection()
+        'ClearSelection solo saca el color, con esto tampoco queda ninguna fila actual
+        dgvLecciones.CurrentCell = Nothing
         txtTema.Focus()
 
     End Sub

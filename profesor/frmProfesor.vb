@@ -305,6 +305,12 @@
             Exit Sub
         End If
 
+        'pido confirmacion porque la portada se borra de la base, si dice que No salgo
+        If MessageBox.Show("¿Seguro que querés quitar la portada de " & txtTitulo.Text & "?", "Confirmar",
+                           MessageBoxButtons.YesNo, MessageBoxIcon.Question) = DialogResult.No Then
+            Exit Sub
+        End If
+
         Try
             'mando Nothing y en la base queda vacia
             ServiceCursos.GuardarPortada(idCurso, Sesion.idUsuario, Nothing)
@@ -376,27 +382,49 @@
         e.Graphics.DrawLine(Pens.Black, x, y, e.MarginBounds.Right, y)
         y += 20
 
-        'si tiene portada la dibujo arriba a la derecha
-        If picPortada.Image IsNot Nothing Then
-            e.Graphics.DrawImage(picPortada.Image, e.MarginBounds.Right - 200, y, 200, 120)
+        'busco la fila del curso en la grilla, asi imprimo lo que esta guardado
+        'si saco los datos de las cajas se imprime lo que escribio aunque no haya apretado Guardar
+        Dim fila As DataGridViewRow = Nothing
+        For Each f As DataGridViewRow In dgvCursos.Rows
+            If Convert.ToInt32(f.Cells("id").Value) = idCurso Then
+                fila = f
+            End If
+        Next
+
+        'no deberia pasar porque los botones revisan que haya uno elegido, pero por las dudas
+        If fila Is Nothing Then
+            e.Graphics.DrawString("No se encontró el curso", fuenteNormal, Brushes.Red, x, y)
+            Exit Sub
         End If
 
-        'datos del curso, los saco de las cajas
-        e.Graphics.DrawString("Curso: " & txtTitulo.Text, fuenteNegrita, Brushes.Black, x, y)
+        'la portada tambien la traigo de la base, la del cuadro puede ser una que busco y no guardo
+        Try
+            Dim datos() As Byte = ServiceCursos.TraerPortada(idCurso)
+            If datos IsNot Nothing Then
+                Using portada As Image = BytesAImagen(datos)
+                    e.Graphics.DrawImage(portada, e.MarginBounds.Right - 200, y, 200, 120)
+                End Using
+            End If
+        Catch ex As Exception
+            'si no la pude traer imprimo la ficha igual, sin portada
+        End Try
+
+        'datos del curso, los saco de la fila de la grilla
+        e.Graphics.DrawString("Curso: " & fila.Cells("titulo").Value.ToString(), fuenteNegrita, Brushes.Black, x, y)
         y += 30
         e.Graphics.DrawString("Profesor: " & Sesion.nombreCompleto, fuenteNormal, Brushes.Black, x, y)
         y += 25
-        e.Graphics.DrawString("Categoría: " & cmbCategoria.Text, fuenteNormal, Brushes.Black, x, y)
+        e.Graphics.DrawString("Categoría: " & fila.Cells("categoria").Value.ToString(), fuenteNormal, Brushes.Black, x, y)
         y += 25
-        e.Graphics.DrawString("Nivel: " & cmbNivel.Text, fuenteNormal, Brushes.Black, x, y)
+        e.Graphics.DrawString("Nivel: " & fila.Cells("nivel").Value.ToString(), fuenteNormal, Brushes.Black, x, y)
         y += 25
-        e.Graphics.DrawString("Precio: $" & nudPrecio.Value.ToString("N2"), fuenteNormal, Brushes.Black, x, y)
+        e.Graphics.DrawString("Precio: $" & Convert.ToDecimal(fila.Cells("precio").Value).ToString("N2"), fuenteNormal, Brushes.Black, x, y)
         y += 40
 
         'la descripcion puede ser larga, la dibujo adentro de un rectangulo asi baja de renglon sola
         e.Graphics.DrawString("Descripción:", fuenteNegrita, Brushes.Black, x, y)
         y += 25
-        e.Graphics.DrawString(txtDescripcion.Text, fuenteNormal, Brushes.Black, New RectangleF(x, y, e.MarginBounds.Width, 100))
+        e.Graphics.DrawString(fila.Cells("descripcion").Value.ToString(), fuenteNormal, Brushes.Black, New RectangleF(x, y, e.MarginBounds.Width, 100))
         y += 110
 
         'temas del curso

@@ -103,7 +103,8 @@
         'cuando lo cierra, cierro la sesion
         Sesion.CerrarSesion()
 
-        'limpio la clave y vuelvo a mostrar el login
+        'limpio el dni y la clave y vuelvo a mostrar el login, asi el que sigue no ve quien estaba
+        txtDni.Clear()
         txtClave.Clear()
         Me.Show()
         txtDni.Focus()
@@ -118,6 +119,26 @@
         If Not Char.IsDigit(e.KeyChar) And Not Char.IsControl(e.KeyChar) Then
             'Handled = True hace que se ignore la tecla
             e.Handled = True
+        End If
+
+    End Sub
+
+    'si pega algo con Ctrl+V el KeyPress no se entera, asi que aca saco todo lo que no sea numero
+    'TextChanged pasa cada vez que cambia el texto de la caja, escriba o pegue
+    Private Sub txtDni_TextChanged(sender As Object, e As EventArgs) Handles txtDni.TextChanged
+
+        'armo el texto de nuevo dejando solo los numeros
+        Dim soloNumeros As String = ""
+        For Each c As Char In txtDni.Text
+            If Char.IsDigit(c) Then
+                soloNumeros = soloNumeros & c
+            End If
+        Next
+
+        'si habia algo que no era numero lo reemplazo y dejo el cursor al final
+        If soloNumeros <> txtDni.Text Then
+            txtDni.Text = soloNumeros
+            txtDni.SelectionStart = txtDni.Text.Length
         End If
 
     End Sub

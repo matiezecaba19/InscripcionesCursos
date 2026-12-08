@@ -358,6 +358,11 @@
         Dim x As Integer = e.MarginBounds.Left
         Dim y As Integer = e.MarginBounds.Top
 
+        'la plata la alineo a la derecha contra el margen, asi no se pasa de la linea
+        'con Alignment Far el x que le paso es donde termina el texto, no donde empieza
+        Dim derecha As New StringFormat()
+        derecha.Alignment = StringAlignment.Far
+
         e.Graphics.DrawString("Listado de cursos", fuenteTitulo, Brushes.Black, x, y)
         y += 35
         e.Graphics.DrawString("Fecha: " & Date.Now.ToString("dd/MM/yyyy"), fuenteNormal, Brushes.Black, x, y)
@@ -368,7 +373,7 @@
         e.Graphics.DrawString("Profesor", fuenteNegrita, Brushes.Black, x + 220, y)
         e.Graphics.DrawString("Estado", fuenteNegrita, Brushes.Black, x + 380, y)
         e.Graphics.DrawString("Alumnos", fuenteNegrita, Brushes.Black, x + 480, y)
-        e.Graphics.DrawString("Recaudado", fuenteNegrita, Brushes.Black, x + 560, y)
+        e.Graphics.DrawString("Recaudado", fuenteNegrita, Brushes.Black, e.MarginBounds.Right, y, derecha)
         y += 20
         e.Graphics.DrawLine(Pens.Black, x, y, e.MarginBounds.Right, y)
         y += 8
@@ -380,7 +385,7 @@
             e.Graphics.DrawString(fila.Cells("profesor").Value.ToString(), fuenteNormal, Brushes.Black, x + 220, y)
             e.Graphics.DrawString(fila.Cells("estado").Value.ToString(), fuenteNormal, Brushes.Black, x + 380, y)
             e.Graphics.DrawString(fila.Cells("inscriptos").Value.ToString(), fuenteNormal, Brushes.Black, x + 480, y)
-            e.Graphics.DrawString("$" & Convert.ToDecimal(fila.Cells("recaudado").Value).ToString("N2"), fuenteNormal, Brushes.Black, x + 560, y)
+            e.Graphics.DrawString("$" & Convert.ToDecimal(fila.Cells("recaudado").Value).ToString("N2"), fuenteNormal, Brushes.Black, e.MarginBounds.Right, y, derecha)
             total += Convert.ToDecimal(fila.Cells("recaudado").Value)
             y += 22
         Next
@@ -388,7 +393,7 @@
         y += 5
         e.Graphics.DrawLine(Pens.Black, x, y, e.MarginBounds.Right, y)
         y += 10
-        e.Graphics.DrawString("Total recaudado: $" & total.ToString("N2"), fuenteNegrita, Brushes.Black, x + 400, y)
+        e.Graphics.DrawString("Total recaudado: $" & total.ToString("N2"), fuenteNegrita, Brushes.Black, e.MarginBounds.Right, y, derecha)
 
     End Sub
 

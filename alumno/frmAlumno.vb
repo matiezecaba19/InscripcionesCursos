@@ -79,6 +79,12 @@
         Buscar()
     End Sub
 
+    'cuando elige otra categoria busco solo, asi no tiene que apretar Buscar
+    'SelectionChangeCommitted pasa solo cuando la cambia el usuario, no cuando lleno el combo al abrir
+    Private Sub cmbCategoria_SelectionChangeCommitted(sender As Object, e As EventArgs) Handles cmbCategoria.SelectionChangeCommitted
+        Buscar()
+    End Sub
+
     'si aprieta Enter en la caja de buscar tambien busca
     Private Sub txtBuscar_KeyDown(sender As Object, e As KeyEventArgs) Handles txtBuscar.KeyDown
         If e.KeyCode = Keys.Enter Then
