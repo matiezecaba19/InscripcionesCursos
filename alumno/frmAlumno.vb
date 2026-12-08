@@ -196,6 +196,8 @@
 
             'saco la marca de la primera fila, asi no parece elegida si todavia no hizo clic
             dgvMisCursos.ClearSelection()
+            'ClearSelection solo saca el color, con esto tampoco queda ninguna fila actual
+            dgvMisCursos.CurrentCell = Nothing
 
         Catch ex As Exception
             MessageBox.Show(traducirError(ex), "Error", MessageBoxButtons.OK, MessageBoxIcon.Error)

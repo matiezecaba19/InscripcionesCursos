@@ -57,6 +57,9 @@
 
             'saco la marca de la primera fila, asi no parece elegida si todavia no hizo clic
             dgvInscripciones.ClearSelection()
+            'ClearSelection solo saca el color, la fila actual seguia siendo la primera
+            'con esto queda sin ninguna, asi Aceptar o Rechazar no agarran una sin clic
+            dgvInscripciones.CurrentCell = Nothing
 
         Catch ex As Exception
             MessageBox.Show(traducirError(ex), "Error", MessageBoxButtons.OK, MessageBoxIcon.Error)

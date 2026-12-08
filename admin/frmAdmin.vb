@@ -45,6 +45,9 @@
 
             'saco la marca de la primera fila, asi no parece elegida si todavia no hizo clic
             dgvUsuarios.ClearSelection()
+            'ClearSelection solo saca el color, la fila actual seguia siendo la primera
+            'y Aprobar agarraba a ese usuario sin haber hecho clic, con esto queda sin ninguna
+            dgvUsuarios.CurrentCell = Nothing
 
             'si fallo algo con la base muestro el error traducido
         Catch ex As Exception
