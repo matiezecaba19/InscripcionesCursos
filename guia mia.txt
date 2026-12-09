@@ -1,0 +1,37 @@
+git clone https://github.com/matiezecaba19/InscripcionesCursos.git
+
+
+
+PROFESOR NUEVO 
+Gabriel
+Molina
+36123456
+gabriel.molina@demo.com
+123456
+rol: Profesor
+
+
+CATEGORIA Admin 43025150
+Control de versiones
+Git, GitHub y trabajo en equipo
+
+
+CURSO Profesor 36123456
+Git y GitHub desde cero
+Aprendé a versionar tus proyectos con Git y a trabajar en equipo con GitHub: commits, ramas, merge y pull requests.
+categoría: Control de versiones / nivel: inicial / estado: publicado
+
+temas 
+Qué es Git e instalación
+Commits y el historial
+Ramas y merge
+Repositorios remotos en GitHub
+Pull requests y trabajo en equipo
+
+
+INSCRIPCION Alumno 41799648
+Git y GitHub desde cero
+
+
+ACEPTAR PAGO Cobranza 35111222
+ORD-0087
