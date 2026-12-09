@@ -1,9 +1,9 @@
 -- base de datos completa del proyecto inscripciones a cursos
 -- crea la base proyecto con todas las tablas y los datos (usuarios demo incluidos)
--- y al final crea el usuario gestion_app que usa el programa
+-- y al final crea el usuario mati (clave 123456), que es el que usa el programa en conexion\conexion.ini
 --
 -- como usarlo: abrir HeidiSQL con root > archivo > cargar archivo sql > elegir este archivo > F9
--- despues copiar conexion\conexion.ini.ejemplo como conexion\conexion.ini y listo, ya tienen la misma clave
+-- el conexion\conexion.ini ya viene con ese usuario asi que no hay que tocar nada (solo el puerto si mariadb no esta en el 3306)
 --
 -- si ya existe una base proyecto en esa pc, este archivo borra sus tablas y las vuelve a crear
 
