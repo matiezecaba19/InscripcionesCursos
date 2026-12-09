@@ -139,6 +139,17 @@
             Exit Sub
         End If
 
+        'rechazar es solo para los que estan esperando aprobacion
+        'al que ya estaba activo (o desactivado) no se lo rechaza, se lo desactiva
+        If dgvUsuarios.CurrentRow IsNot Nothing Then
+            Dim estadoActual As String = dgvUsuarios.CurrentRow.Cells("estado").Value.ToString()
+            If estadoActual = "activo" Or estadoActual = "inactivo" Then
+                MessageBox.Show("Solo se pueden rechazar registros pendientes. Para dar de baja a alguien que ya estaba activo, usá Desactivar.",
+                                "Usuarios", MessageBoxButtons.OK, MessageBoxIcon.Information)
+                Exit Sub
+            End If
+        End If
+
         CambiarEstadoElegido("rechazado", "rechazar")
     End Sub
 

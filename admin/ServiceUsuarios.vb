@@ -33,8 +33,9 @@ Public Class ServiceUsuarios
             sql = sql & " WHERE estado = 'pendiente'"
         End If
 
-        'los ordeno por apellido y despues por nombre
-        sql = sql & " ORDER BY apellido, nombre;"
+        'los ordeno del mas nuevo al mas viejo, asi el ultimo que se registro queda arriba
+        'si dos se registraron en el mismo momento desempato por id
+        sql = sql & " ORDER BY fecha_creacion DESC, id DESC;"
 
         'tabla en memoria donde van a quedar los datos
         Dim dt As New DataTable()

@@ -11,6 +11,7 @@ Public Class ServiceCobranza
         'cobranza va con LEFT JOIN porque las pendientes todavia no tienen quien las autorizo
         'LEFT JOIN trae la inscripcion igual aunque no encuentre a nadie de cobranza
         'curso_id lo traigo para buscar la portada en el comprobante
+        'ordeno de la mas nueva a la mas vieja, asi la ultima solicitud queda arriba
         Dim sql As String = "SELECT i.id, i.curso_id, i.numero_orden, CONCAT(a.nombre, ' ', a.apellido) AS alumno, a.dni, " &
                             "c.titulo AS curso, i.monto, i.estado, i.fecha_solicitud, " &
                             "CONCAT(co.nombre, ' ', co.apellido) AS autorizo " &
@@ -19,7 +20,7 @@ Public Class ServiceCobranza
                             "INNER JOIN cursos c ON c.id = i.curso_id " &
                             "LEFT JOIN cobranza co ON co.id = i.autorizado_por " &
                             "WHERE (@estado = '' OR i.estado = @estado) " &
-                            "ORDER BY i.fecha_solicitud;"
+                            "ORDER BY i.fecha_solicitud DESC, i.id DESC;"
 
         Dim dt As New DataTable()
 

@@ -6,8 +6,8 @@ Public Class ServiceCategorias
     'trae todas las categorias para mostrarlas en la grilla
     Public Shared Function Listar() As DataTable
 
-        'las ordeno por nombre
-        Dim sql As String = "SELECT id, nombre, descripcion FROM categorias ORDER BY nombre;"
+        'la tabla no tiene fecha, asi que ordeno por id de mayor a menor: la ultima que agregue queda arriba
+        Dim sql As String = "SELECT id, nombre, descripcion FROM categorias ORDER BY id DESC;"
 
         'tabla en memoria donde van a quedar los datos
         Dim dt As New DataTable()

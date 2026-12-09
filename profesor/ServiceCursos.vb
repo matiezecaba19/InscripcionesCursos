@@ -34,11 +34,12 @@ Public Class ServiceCursos
     Public Shared Function ListarDelProfesor(profesorId As Integer) As DataTable
 
         'de cursos saco los datos y de categorias el nombre
+        'los ordeno del mas nuevo al mas viejo, asi el ultimo que cargo queda arriba
         Dim sql As String = "SELECT c.id, c.titulo, cat.nombre AS categoria, c.categoria_id, c.precio, " &
                             "c.nivel, c.estado, c.descripcion " &
                             "FROM cursos c INNER JOIN categorias cat ON cat.id = c.categoria_id " &
                             "WHERE c.profesor_id = @profesor " &
-                            "ORDER BY c.titulo;"
+                            "ORDER BY c.fecha_creacion DESC, c.id DESC;"
 
         Dim dt As New DataTable()
 
